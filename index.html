@@ -3,24 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KyndraSoft LLC (in formation)</title>
+<title>KyndraSoft LLC — Procedural Airport Builder</title>
+<link rel="icon" type="image/png" href="icon.png">
 <style>
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2733; background: #f4f6f8; }
-  main { max-width: 640px; margin: 18vh auto 0; padding: 0 24px; }
-  h1 { font-size: 2.2rem; margin: 0 0 4px; }
-  .status { color: #5b6b7b; margin: 0 0 28px; }
-  p { font-size: 1.1rem; line-height: 1.6; }
-  a { color: #1f6fb2; }
-  footer { margin-top: 48px; color: #8494a4; font-size: .9rem; }
+  :root { --cyan: #5fd4e6; --amber: #f2a23a; --text: #d9e3ea; --dim: #7d8c99; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: #000 radial-gradient(ellipse 70% 50% at 50% 38%, #0b1a24 0%, #000 70%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  /* faint blueprint grid, echoing the logo */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(95,212,230,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(95,212,230,.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+  }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         text-align: center; padding: 48px 24px; position: relative; }
+  .logo { width: min(820px, 92vw); height: auto; display: block;
+          filter: drop-shadow(0 0 40px rgba(95,212,230,.18)); }
+  .rule { width: 160px; height: 2px; margin: 36px auto 28px; border: 0;
+          background: linear-gradient(90deg, var(--cyan), var(--amber)); }
+  .tag { font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.6; max-width: 620px; margin: 0; }
+  .co { margin-top: 40px; letter-spacing: .18em; text-transform: uppercase; font-size: .85rem; color: var(--dim); }
+  .co strong { color: var(--text); font-weight: 600; }
+  a.mail { display: inline-block; margin-top: 14px; color: var(--cyan); text-decoration: none;
+           border-bottom: 1px solid rgba(95,212,230,.4); }
+  a.mail:hover { color: var(--amber); border-color: var(--amber); }
+  footer { text-align: center; padding: 20px 24px 28px; color: #56636e; font-size: .8rem; position: relative; }
 </style>
 </head>
 <body>
 <main>
-  <h1>KyndraSoft LLC</h1>
-  <p class="status">Company in formation</p>
-  <p>KyndraSoft builds software that turns an airport code into detailed, ready-to-fly airport scenery for Microsoft Flight Simulator 2024.</p>
-  <p>Contact: <a href="mailto:kyndraerickson@privatetenant.com">kyndraerickson@privatetenant.com</a></p>
-  <footer>Microsoft Flight Simulator is a trademark of Microsoft Corporation. KyndraSoft is not affiliated with Microsoft.</footer>
+  <img class="logo" src="logo.png" alt="Procedural Airport Builder">
+  <hr class="rule">
+  <p class="tag">Software that turns an airport code into detailed, ready-to-fly airport scenery for Microsoft Flight Simulator 2024.</p>
+  <div class="co"><strong>KyndraSoft LLC</strong> &nbsp;·&nbsp; company in formation</div>
+  <a class="mail" href="mailto:kyndraerickson@privatetenant.com">kyndraerickson@privatetenant.com</a>
 </main>
+<footer>Microsoft Flight Simulator is a trademark of Microsoft Corporation. KyndraSoft is not affiliated with Microsoft.</footer>
 </body>
 </html>
